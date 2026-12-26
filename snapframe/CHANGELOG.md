@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.4] – 2026-12-26
+
+### Added
+
+- **EXIF overlay controls.** The add-on configuration now has a master switch for photo information, plus separate switches for the photo date and GPS-derived location. With photo information disabled, the frame does not request EXIF metadata at all.
+
 ## [3.1.3] – 2026-10-20
 
 ### Fixed

@@ -1,5 +1,5 @@
 name: "SnapFrame – Digital Photo Frame"
-version: "3.1.3"
+version: "3.1.4"
 slug: "snapframe"
 description: "Turn any old tablet or iPad into a smart digital photo frame. Watches an SMB share, converts HEIC/HEIF to JPG, and serves a fullscreen slideshow with albums, EXIF date/GPS overlay, swipe gestures, web upload, night mode, a motion-triggered weather screen and waste-collection reminders. Home Assistant ingress and MQTT discovery included."
 url: "https://github.com/emo546/ha-snapframe"
@@ -29,6 +29,9 @@ options:
   thumb_cache: "addon"
   scan_interval_hours: 12
   slideshow_seconds: 30
+  show_exif_overlay: true
+  show_exif_date: true
+  show_exif_location: true
   web_port: 8099
   basic_auth_user: ""
   basic_auth_password: ""
@@ -62,6 +65,9 @@ schema:
   thumb_cache: "list(addon|share)"
   scan_interval_hours: int(1,168)
   slideshow_seconds: int(3,300)
+  show_exif_overlay: bool
+  show_exif_date: bool
+  show_exif_location: bool
   web_port: port
   basic_auth_user: str
   basic_auth_password: password

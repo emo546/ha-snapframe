@@ -2,6 +2,9 @@
 var CFG              = window.SNAPFRAME_CFG || {};
 var TR               = CFG.tr              || {};
 var SLIDESHOW_SECS   = CFG.slideshow_secs  || 30;
+var SHOW_EXIF_OVERLAY  = CFG.show_exif_overlay !== false;
+var SHOW_EXIF_DATE     = CFG.show_exif_date !== false;
+var SHOW_EXIF_LOCATION = CFG.show_exif_location !== false;
 var SLEEP_START      = CFG.sleep_start     || "";
 var SLEEP_END        = CFG.sleep_end       || "";
 var WEATHER_INTERVAL = CFG.weather_interval || 8;
@@ -575,13 +578,14 @@ var _showToken = 0;
 function loadExifOverlay(filename) {
   document.getElementById("overlay-date").innerHTML     = "";
   document.getElementById("overlay-location").innerHTML = "";
+  if (!SHOW_EXIF_OVERLAY || (!SHOW_EXIF_DATE && !SHOW_EXIF_LOCATION)) { return; }
   xhrGet("/exif/" + encodePath(filename), function(err, text) {
     // Ďalšie načítanie môže zlyhať; metadáta stále patria zobrazenej fotke.
     if (err || filename !== displayedPhoto) { return; }
     try {
       var data = JSON.parse(text);
-      document.getElementById("overlay-date").innerHTML     = escHtml(data.date     || "");
-      document.getElementById("overlay-location").innerHTML = escHtml(data.location || "");
+      document.getElementById("overlay-date").innerHTML     = SHOW_EXIF_DATE ? escHtml(data.date || "") : "";
+      document.getElementById("overlay-location").innerHTML = SHOW_EXIF_LOCATION ? escHtml(data.location || "") : "";
     } catch(e) {}
   });
 }

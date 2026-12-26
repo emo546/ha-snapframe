@@ -14,6 +14,9 @@ THUMB_MAX_PX=$(bashio::config 'thumb_max_px')
 THUMB_CACHE=$(bashio::config 'thumb_cache')
 SCAN_INTERVAL_HOURS=$(bashio::config 'scan_interval_hours')
 SLIDESHOW_SECONDS=$(bashio::config 'slideshow_seconds')
+SHOW_EXIF_OVERLAY=$(bashio::config 'show_exif_overlay')
+SHOW_EXIF_DATE=$(bashio::config 'show_exif_date')
+SHOW_EXIF_LOCATION=$(bashio::config 'show_exif_location')
 WEB_PORT=$(bashio::config 'web_port')
 BASIC_AUTH_USER=$(bashio::config 'basic_auth_user')
 BASIC_AUTH_PASSWORD=$(bashio::config 'basic_auth_password')
@@ -48,6 +51,9 @@ MQTT_PASSWORD=$(bashio::config 'mqtt_password')
 [ "${WEATHER_DISPLAY_MODE}" = "null" ]      && WEATHER_DISPLAY_MODE="slide"
 [ "${WEATHER_BADGE_HOURS}" = "null" ]       && WEATHER_BADGE_HOURS="6-22"
 [ "${WEATHER_BADGE_ALERTS_ONLY}" = "null" ] && WEATHER_BADGE_ALERTS_ONLY="false"
+[ "${SHOW_EXIF_OVERLAY}" = "null" ]       && SHOW_EXIF_OVERLAY="true"
+[ "${SHOW_EXIF_DATE}" = "null" ]          && SHOW_EXIF_DATE="true"
+[ "${SHOW_EXIF_LOCATION}" = "null" ]      && SHOW_EXIF_LOCATION="true"
 [ "${ANTHROPIC_API_KEY}" = "null" ]           && ANTHROPIC_API_KEY=""
 [ "${API_TOKEN}" = "null" ]                   && API_TOKEN=""
 [ "${MQTT_ENABLED}" = "null" ]                && MQTT_ENABLED="true"
@@ -150,6 +156,9 @@ export THUMB_MAX_PX
 export THUMB_CACHE
 export SCAN_INTERVAL_SECONDS=$((SCAN_INTERVAL_HOURS * 3600))
 export SLIDESHOW_SECONDS
+export SHOW_EXIF_OVERLAY
+export SHOW_EXIF_DATE
+export SHOW_EXIF_LOCATION
 export WEB_PORT
 # HEALTHCHECK v Dockerfile beží mimo tohto prostredia – port mu odovzdáme súborom.
 echo "${WEB_PORT}" > /tmp/snapframe.port

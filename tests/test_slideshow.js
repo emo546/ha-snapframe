@@ -101,6 +101,24 @@ test("a slow EXIF response cannot overwrite a newer photo's location", () => {
   assert.equal(f.el("overlay-location").innerHTML, "New location");
 });
 
+test("disabled photo information skips the EXIF request", () => {
+  const f = frame();
+  f.context.SHOW_EXIF_OVERLAY = false;
+  f.context.loadExifOverlay("old.jpg");
+  assert.equal(f.requests.length, 0);
+  assert.equal(f.el("overlay-date").innerHTML, "");
+  assert.equal(f.el("overlay-location").innerHTML, "");
+});
+
+test("date and location can be shown independently", () => {
+  const f = frame();
+  f.context.SHOW_EXIF_DATE = false;
+  f.context.loadExifOverlay("old.jpg");
+  f.requests[0].cb(null, '{"date":"July 2021","location":"Bratislava"}');
+  assert.equal(f.el("overlay-date").innerHTML, "");
+  assert.equal(f.el("overlay-location").innerHTML, "Bratislava");
+});
+
 test("a late EXIF response still belongs to the visible photo when the next load fails", () => {
   const f = frame();
   f.context.showPhoto(1); f.images[0].onload(); f.tick(50);

@@ -41,6 +41,15 @@ configuration:
   slideshow_seconds:
     name: "Sekúnd na fotku"
     description: "Ako dlho zostane každá fotka na obrazovke."
+  show_exif_overlay:
+    name: "Zobrazovať údaje z fotky"
+    description: "Zobrazí dátum a lokalitu z EXIF metadát v rohu fotky."
+  show_exif_date:
+    name: "Zobrazovať dátum fotky"
+    description: "Vyžaduje zapnuté zobrazovanie údajov z fotky."
+  show_exif_location:
+    name: "Zobrazovať lokalitu fotky"
+    description: "Vyžaduje zapnuté zobrazovanie údajov z fotky."
   web_port:
     name: "Webový port"
     description: "Port, na ktorý sa pripájajú tablety."

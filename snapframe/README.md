@@ -127,6 +127,9 @@ You can also embed it as an `iframe` panel in your Lovelace dashboard if you'd r
 | `thumb_cache` | `addon` | Where thumbnails live: `addon` = on the Home Assistant disk (faster, keeps your photo folder clean), `share` = in `output_folder/_thumbs/` as before |
 | `scan_interval_hours` | `12` | How often to scan the watch folder (1–168 h) |
 | `slideshow_seconds` | `30` | Seconds each photo is shown (3–300) |
+| `show_exif_overlay` | `true` | Show EXIF photo information in the corner. When disabled, the frame does not read photo metadata. |
+| `show_exif_date` | `true` | Show the photo date in the EXIF overlay. |
+| `show_exif_location` | `true` | Show the GPS-derived location in the EXIF overlay. |
 | `web_port` | `8099` | Port for the web interface |
 | `basic_auth_user` | *(empty)* | Username for HTTP Basic Auth; leave empty to disable |
 | `basic_auth_password` | *(empty)* | Password for HTTP Basic Auth |
@@ -161,6 +164,9 @@ thumb_quality: 82
 thumb_max_px: 1024
 scan_interval_hours: 12
 slideshow_seconds: 20
+show_exif_overlay: true
+show_exif_date: true
+show_exif_location: true
 web_port: 8099
 basic_auth_user: ""
 basic_auth_password: ""
