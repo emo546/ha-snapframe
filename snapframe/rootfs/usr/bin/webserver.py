@@ -54,7 +54,6 @@ def _env_bool(key, default=False):
 
 OUTPUT_FOLDER   = _env_str("OUTPUT_FOLDER",  "/sambamount/converted")
 SLIDESHOW_SECS  = _env_int("SLIDESHOW_SECONDS", 30)
-SHOW_EXIF_OVERLAY  = _env_bool("SHOW_EXIF_OVERLAY", True)
 SHOW_EXIF_DATE     = _env_bool("SHOW_EXIF_DATE", True)
 SHOW_EXIF_LOCATION = _env_bool("SHOW_EXIF_LOCATION", True)
 WEB_PORT        = _env_int("WEB_PORT",  8099)
@@ -1483,7 +1482,6 @@ def index():
     cfg = {
         "tr":               TRANSLATIONS[lang],
         "slideshow_secs":   SLIDESHOW_SECS,
-        "show_exif_overlay":  SHOW_EXIF_OVERLAY,
         "show_exif_date":     SHOW_EXIF_DATE,
         "show_exif_location": SHOW_EXIF_LOCATION,
         "sleep_start":      SLEEP_START,

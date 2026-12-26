@@ -41,15 +41,12 @@ configuration:
   slideshow_seconds:
     name: "Sekunden pro Foto"
     description: "Wie lange jedes Foto zu sehen ist."
-  show_exif_overlay:
-    name: "Fotoinformationen anzeigen"
-    description: "Datum und Ort aus den EXIF-Metadaten in der Ecke des Fotos anzeigen."
   show_exif_date:
     name: "Aufnahmedatum anzeigen"
-    description: "Erfordert aktivierte Fotoinformationen."
+    description: "EXIF-Aufnahmedatum in der Fotoecke anzeigen."
   show_exif_location:
     name: "Aufnahmeort anzeigen"
-    description: "Erfordert aktivierte Fotoinformationen."
+    description: "GPS-basierten EXIF-Aufnahmeort in der Fotoecke anzeigen."
   web_port:
     name: "Web-Port"
     description: "Port, auf den sich die Tablets verbinden."

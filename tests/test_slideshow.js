@@ -101,9 +101,10 @@ test("a slow EXIF response cannot overwrite a newer photo's location", () => {
   assert.equal(f.el("overlay-location").innerHTML, "New location");
 });
 
-test("disabled photo information skips the EXIF request", () => {
+test("disabling both date and location skips the EXIF request", () => {
   const f = frame();
-  f.context.SHOW_EXIF_OVERLAY = false;
+  f.context.SHOW_EXIF_DATE = false;
+  f.context.SHOW_EXIF_LOCATION = false;
   f.context.loadExifOverlay("old.jpg");
   assert.equal(f.requests.length, 0);
   assert.equal(f.el("overlay-date").innerHTML, "");

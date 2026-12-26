@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.5] – 2026-12-26
+
+### Changed
+
+- **EXIF overlay controls are now simpler.** There are only two independent settings: show the photo date and show the GPS-derived location. When both are disabled, the frame does not request EXIF metadata.
+
 ## [3.1.4] – 2026-12-26
 
 ### Added

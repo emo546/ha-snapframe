@@ -41,15 +41,12 @@ configuration:
   slideshow_seconds:
     name: "Seconds per photo"
     description: "How long each photo stays on screen."
-  show_exif_overlay:
-    name: "Show photo information"
-    description: "Show the date and location from EXIF metadata in the photo corner."
   show_exif_date:
     name: "Show photo date"
-    description: "Requires photo information to be enabled."
+    description: "Show the EXIF date in the photo corner."
   show_exif_location:
     name: "Show photo location"
-    description: "Requires photo information to be enabled."
+    description: "Show the GPS-derived EXIF location in the photo corner."
   web_port:
     name: "Web port"
     description: "Port the tablets connect to."
