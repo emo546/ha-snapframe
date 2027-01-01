@@ -9,11 +9,16 @@ const source = fs.readFileSync(path.join(__dirname,
   "../snapframe/rootfs/usr/share/snapframe/static/app.js"), "utf8");
 
 function frame(userAgent = "") {
-  const elements = {}, images = [], timers = new Map(), requests = [];
+  const elements = {}, images = [], timers = new Map(), requests = [], stored = {};
   let timerId = 0, now = 0;
   const context = vm.createContext({
     window: { SNAPFRAME_CFG: {}, addEventListener() {} },
     location: { pathname: "/" }, screen: {}, navigator: { userAgent },
+    localStorage: {
+      getItem(key) { return Object.hasOwn(stored, key) ? stored[key] : null; },
+      setItem(key, value) { stored[key] = String(value); },
+      removeItem(key) { delete stored[key]; }
+    },
     document: {
       addEventListener() {},
       getElementById(id) {
@@ -48,7 +53,7 @@ function frame(userAgent = "") {
     }
     now = until;
   }
-  return { context, el, images, requests, timers, tick };
+  return { context, el, images, requests, timers, tick, stored };
 }
 
 for (const failure of ["network error", "timeout"]) {
@@ -210,4 +215,39 @@ test("deletion after a failed load targets the photo still visible", () => {
   xhr.readyState = 4; xhr.status = 200; xhr.onreadystatechange();
   assert.equal(f.context.photos.includes("old.jpg"), false);
   assert.equal(f.context.photos.includes("Dovolenka (2024)/fotka (1).jpg"), true);
+});
+
+test("slideshow state remembers the album, order and displayed photo", () => {
+  const f = frame();
+  f.context.currentAlbum = "Holiday";
+  f.context.currentOrder = "random";
+  f.context._saveSlideshowState("photo-2.jpg");
+  assert.deepEqual(JSON.parse(f.stored.snapframe_slideshow_state), {
+    active: true, album: "Holiday", order: "random", photo: "photo-2.jpg"
+  });
+});
+
+test("saved slideshow resumes the same album at the displayed photo", () => {
+  const f = frame();
+  f.stored.snapframe_slideshow_state = JSON.stringify({
+    active: true, album: "Holiday", order: "random", photo: "photo-2.jpg"
+  });
+  f.context.xhrGet = (url, cb) => {
+    f.requests.push({ url, cb });
+    cb(null, JSON.stringify({ photos: ["photo-1.jpg", "photo-2.jpg", "photo-3.jpg"] }));
+  };
+  f.context._resumeSavedSlideshow();
+  assert.equal(f.context.currentAlbum, "Holiday");
+  assert.equal(f.context.currentOrder, "random");
+  assert.equal(f.context.currentIndex, 1);
+  assert.equal(f.context.slideshowActive, true);
+  assert.match(f.requests[0].url, /album=Holiday&order=random/);
+});
+
+test("returning to album selection clears the saved slideshow", () => {
+  const f = frame();
+  f.context.currentAlbum = "Holiday";
+  f.context._saveSlideshowState("photo-2.jpg");
+  f.context.goBack();
+  assert.equal(f.stored.snapframe_slideshow_state, undefined);
 });

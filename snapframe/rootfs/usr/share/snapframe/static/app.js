@@ -6,6 +6,7 @@ var SHOW_EXIF_DATE     = CFG.show_exif_date !== false;
 var SHOW_EXIF_LOCATION = CFG.show_exif_location !== false;
 var SLEEP_START      = CFG.sleep_start     || "";
 var SLEEP_END        = CFG.sleep_end       || "";
+var SLIDESHOW_STATE_KEY = "snapframe_slideshow_state";
 var WEATHER_INTERVAL = CFG.weather_interval || 8;
 var WEATHER_DISPLAY  = CFG.weather_display  || "slide";   // slide | badge | both
 var WEATHER_BADGE_FROM = (CFG.weather_badge_from == null) ? null : CFG.weather_badge_from;
@@ -247,8 +248,9 @@ function checkSleep() {
   } else {
     el.style.display = "none";
     _stopMeteorShowerLoop();
-    if (slideshowActive && photos.length > 0) {
-      startAdvanceTimer();
+    if (slideshowActive) {
+      if (photos.length > 0) { startAdvanceTimer(); }
+      else { fetchPhotosAndStart(_resumePhoto); }
       _startRefreshTimer();
     }
     // po prebudení je už možno „zajtra“ – prepočítaj pripomienku
@@ -458,6 +460,8 @@ function goBack() {
   photosSinceWeather = 0;
   photosSinceWaste   = 0;
   slideshowActive = false;
+  _resumePhoto = "";
+  _clearSlideshowState();
   updateBadges();
   document.getElementById("screen-slideshow").style.display = "none";
   document.getElementById("screen-select").style.display    = "";
@@ -469,15 +473,41 @@ var photos = [], currentIndex = -1, activeIsA = true;
 var displayedPhoto = "";
 var advanceTimer = null, refreshTimer = null, slideshowActive = false;
 var currentAlbum = "";
+var _resumePhoto = "";
 var EFFECTS = ["fade", "zoomin", "zoomout", "slideleft", "slideup"];
 
-function startSlideshow(album) {
+function _saveSlideshowState(photo) {
+  try {
+    localStorage.setItem(SLIDESHOW_STATE_KEY, JSON.stringify({
+      active: true, album: currentAlbum, order: currentOrder, photo: photo || _resumePhoto || ""
+    }));
+  } catch (e) {}
+}
+
+function _clearSlideshowState() {
+  try { localStorage.removeItem(SLIDESHOW_STATE_KEY); } catch (e) {}
+}
+
+function _resumeSavedSlideshow() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(SLIDESHOW_STATE_KEY) || "null");
+    if (!saved || saved.active !== true || typeof saved.album !== "string") { return; }
+    if (saved.order === "date" || saved.order === "random") { currentOrder = saved.order; }
+    startSlideshow(saved.album, typeof saved.photo === "string" ? saved.photo : "");
+  } catch (e) {}
+}
+
+function startSlideshow(album, resumePhoto) {
   currentAlbum = album; slideshowActive = true;
+  _resumePhoto = resumePhoto || "";
+  _saveSlideshowState(_resumePhoto);
   document.getElementById("screen-select").style.display    = "none";
   document.getElementById("screen-slideshow").style.display = "block";
   document.getElementById("ss-msg").style.display           = "none";
-  fetchPhotosAndStart();
-  _startRefreshTimer();
+  if (!_sleeping) {
+    fetchPhotosAndStart(_resumePhoto);
+    _startRefreshTimer();
+  }
 }
 
 function fetchPhotos(cb) {
@@ -489,14 +519,17 @@ function fetchPhotos(cb) {
     });
 }
 
-function fetchPhotosAndStart() {
+function fetchPhotosAndStart(resumePhoto) {
   fetchPhotos(function(list) {
     photos = list;
     if (!photos.length) {
       document.getElementById("ss-msg").style.display = "block"; return;
     }
-    currentIndex = 0; activeIsA = true;
-    showPhoto(0); startAdvanceTimer();
+    var savedIndex = resumePhoto ? photos.indexOf(resumePhoto) : -1;
+    currentIndex = savedIndex >= 0 ? savedIndex : 0; activeIsA = true;
+    _resumePhoto = "";
+    showPhoto(currentIndex);
+    if (!_sleeping) { startAdvanceTimer(); }
   });
 }
 
@@ -556,6 +589,7 @@ function showPhoto(index) {
       prevEl.className = "photo";
       activeIsA = !activeIsA;
       displayedPhoto = filename;
+      _saveSlideshowState(filename);
       // Po dobehnutí fade uvoľni obrázok zo skrytej vrstvy.
       setTimeout(function() {
         if (prevEl.className === "photo") { prevEl.style.backgroundImage = ""; }
@@ -1886,5 +1920,6 @@ function _uploadNext(files, idx, album, errCount) {
 applyTranslations();
 checkSleep();
 loadAlbums();
+_resumeSavedSlideshow();
 fetchWeatherStatus();
 fetchWasteStatus();

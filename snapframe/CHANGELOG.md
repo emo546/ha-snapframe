@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.6] – 2027-01-01
+
+### Fixed
+
+- **The slideshow now resumes after an automatic page reload.** SnapFrame remembers the active album, sort order and last displayed photo, then continues from that photo after a reload. If the reload happens during night mode, photo loading and playback resume when night mode ends. Returning to the album picker clears the saved slideshow state.
+
 ## [3.1.5] – 2026-12-26
 
 ### Changed
